@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import base64
+import importlib
+import importlib.util
 import io
 import json
+import socket
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -98,7 +101,18 @@ def test_missing_key_and_local_bypass(monkeypatch, tmp_path, png, provider):
 def test_installed_sdk_request_and_decoding(monkeypatch, tmp_path: Path, png, provider):
     """Use the real serializers in the extras CI job, intercept HTTP before any connection."""
     pytest.importorskip("google.genai" if provider == "gemini" else "openai")
-    import httpx
+    # SDK versions can use different HTTP clients in the same environment.
+    transports = [
+        importlib.import_module(name)
+        for name in ("httpx", "httpx2")
+        if importlib.util.find_spec(name) is not None
+    ]
+    assert transports, "No supported SDK HTTP transport installed"
+
+    def block_network(*args, **kwargs):
+        pytest.fail("SDK attempted a network connection during an offline test")
+
+    monkeypatch.setattr(socket.socket, "connect", block_network)
 
     monkeypatch.setenv(f"{provider.upper()}_API_KEY", "offline-fixture")
     monkeypatch.delenv("GOOGLE_GENAI_USE_VERTEXAI", raising=False)
@@ -112,9 +126,11 @@ def test_installed_sdk_request_and_decoding(monkeypatch, tmp_path: Path, png, pr
             payload = {"candidates": [{"content": {"role": "model", "parts": [part]}}]}
         else:
             payload = {"created": 1, "data": [{"b64_json": encoded}]}
-        return httpx.Response(200, request=request, json=payload)
+        transport = next(t for t in transports if isinstance(request, t.Request))
+        return transport.Response(200, request=request, json=payload)
 
-    monkeypatch.setattr(httpx.Client, "send", respond)
+    for transport in transports:
+        monkeypatch.setattr(transport.Client, "send", respond)
     out = providers.generate_background("sky", tmp_path / "sky.png", provider=provider)
     assert out.read_bytes() == png
     (path, body), = calls
