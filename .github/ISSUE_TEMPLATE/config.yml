@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting
+    url: https://github.com/abhiradar/open-thumbnail/blob/main/SUPPORT.md
+    about: Check common installation, generation, and Studio problems.
+  - name: Security reporting
+    url: https://github.com/abhiradar/open-thumbnail/blob/main/SECURITY.md
+    about: Read how to report a vulnerability without posting the details publicly.

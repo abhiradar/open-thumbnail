@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem with the plugin, a skill, or the Studio CLI.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [troubleshooting guide](https://github.com/abhiradar/open-thumbnail/blob/main/SUPPORT.md) first. This is a public tracker for a side project with no guaranteed response.
+        For vulnerabilities, use the [security policy](https://github.com/abhiradar/open-thumbnail/blob/main/SECURITY.md). Keep API keys, private prompts, personal paths, and unpublished images out of this form.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where did this happen?
+      options:
+        - Codex
+        - Antigravity
+        - Claude Code
+        - ChatGPT
+        - Studio CLI
+        - Packaging or installation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your operating system, host version, and plugin version or commit if known.
+      placeholder: Windows 11, Studio 0.1.0, Python 3.14
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal, shareable prompt or command and how you selected the skill.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened instead?
+      description: Include the exact error or a redacted screenshot if it helps.
+    validations:
+      required: true

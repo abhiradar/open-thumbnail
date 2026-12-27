@@ -1,45 +1,90 @@
-# Open Thumbnail
+<p align="center">
+  <img src="assets/logo.svg" width="88" height="88" alt="">
+</p>
 
-**Turn a video idea into a YouTube thumbnail in your AI agent.** Give it a title, a rough idea, or a reference image. It picks a moment to show, generates a 16:9 image, and checks the preview when it can.
+<h1 align="center">Open Thumbnail</h1>
 
-[Install](#install) · [Try a prompt](#try-a-prompt) · [Studio](#studio) · [Contribute](#contribute) · [MIT license](LICENSE)
+<p align="center"><strong>Turn a video title into a YouTube thumbnail in Codex, Antigravity, or Claude Code.</strong></p>
 
-![A climber pulls an orange tent taut on a snowy ledge above the clouds](examples/gallery/mountain-survival.png)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#try-it">Try it</a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#studio">Studio</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
+
+![A climber braces against the wind, pulling an orange tent taut on a snowy ledge above the clouds](examples/gallery/mountain-survival.png)
 
 *“I Survived 30 Days in the Mountains” · Generated with Open Thumbnail in Codex*
 
-The title gives you the 30 days. The picture gives you a question. **Can they keep that tent on the ledge?** That’s the idea behind Open Thumbnail. Let the title and image tell different parts of the same story.
+The title tells you how long. The image makes you wonder **whether that tent will stay on the ledge**. That’s the idea behind Open Thumbnail. Give it a title and it looks for a moment that adds something the words leave out.
 
-I built this entirely for fun. It’s a completely vibe-coded side project, and I’m sharing it so you can try it, break it, and make it your own.
+> **⚠️ Vibe Code Alert**
+>
+> This project was 99% vibe coded as a fun Saturday experiment. I wanted to see what different AI agents would do with the same video title. I’m sharing it as is, for anyone who wants to play with it or borrow an idea. I don’t plan to maintain it or provide support. If you want it to work differently, fork it and ask your favorite LLM to help you make it yours.
 
 ## Install
 
-Pick your host. For everyday use, **Thumbnail** uses the image generator already available in your agent. Your host’s plan and usage limits apply. If generation is unavailable, you get a prompt you can use elsewhere. No separate API key or local renderer is required for this workflow.
+**Ask your agent to install it.** Paste this into Antigravity, Codex, or Claude Code in a session that can install plugins.
 
-### Codex
+```text
+Install Open Thumbnail from https://github.com/abhiradar/open-thumbnail
+for the agent I’m using. Follow this repository’s manual install steps
+for my host. Enable both skills, Thumbnail and Studio. Skip the optional
+Python CLI. Verify that both skills are available without generating an
+image. If I need to approve anything or reload the app, tell me how.
+```
+
+For everyday use, the plugin uses your agent’s image generator. Your plan and usage limits apply. If image generation is unavailable, you get a ready-to-use prompt. You only need Python to build the plugin ZIP or run Studio’s local tools.
+
+### Manual install
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+Add the marketplace from your terminal.
 
 ```sh
 codex plugin marketplace add abhiradar/open-thumbnail
 ```
 
-Open the plugin directory, select the **Open Thumbnail** marketplace, and install the plugin. Pick **Thumbnail** from the skills list or type `$thumbnail` where supported. If you use a plugin upload dialog, follow the [ZIP instructions](#plugin-zip).
+Open the plugin directory, choose the **Open Thumbnail** marketplace, and install **Open Thumbnail**. In a fresh session, pick **Thumbnail** from the skills list or type `$thumbnail` where supported. If you have a custom plugin upload dialog, you can also [build the ZIP](#plugin-zip).
 
-### Claude Code
+</details>
+
+<details>
+<summary><strong>Antigravity</strong></summary>
+
+With the Antigravity CLI, run these commands and look for `open-thumbnail` in the list.
+
+```sh
+agy plugin install https://github.com/abhiradar/open-thumbnail
+agy plugin list
+```
+
+For a workspace-only install in the standalone IDE, extract the [plugin ZIP](#plugin-zip) into `.agents/plugins/open-thumbnail/` at the project root. Check that `plugin.json` sits directly inside that folder. Reload the workspace and check the skills under **Customizations**.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Run both commands in your terminal.
 
 ```sh
 claude plugin marketplace add abhiradar/open-thumbnail
 claude plugin install open-thumbnail@open-thumbnail
 ```
 
-Start a new session and try `/open-thumbnail:thumbnail` followed by your video idea. Use `/open-thumbnail:open-thumbnail` for Studio. To try the local checkout for a single session, run `claude --plugin-dir .` from its root.
+Start a fresh session. Use `/open-thumbnail:thumbnail` for Thumbnail or `/open-thumbnail:open-thumbnail` for Studio. To try a checkout for one session, run `claude --plugin-dir .` from the repository root.
 
-### Antigravity
-
-Extract the [plugin ZIP](#plugin-zip) into `.agents/plugins/open-thumbnail/` in your workspace. Check that `plugin.json` sits directly inside that folder. Reload the workspace, select **Open Thumbnail**, and describe your video.
+</details>
 
 ### Plugin ZIP
 
-For ChatGPT accounts with custom plugin uploads, choose **Add plugin** and upload `outputs/open-thumbnail.zip`. To build that archive from source, use Python 3.10 or newer.
+If your ChatGPT account offers custom plugin uploads, choose **Add plugin** and upload `outputs/open-thumbnail.zip`. Build it from source with Python 3.10 or newer.
 
 ```sh
 git clone https://github.com/abhiradar/open-thumbnail.git
@@ -47,36 +92,53 @@ cd open-thumbnail
 python scripts/package_plugin.py
 ```
 
-The packager uses only the Python standard library. GitHub’s **Download ZIP** gives you the source code. Run the packaging command inside the extracted folder to get the smaller, uploadable plugin.
+GitHub’s **Download ZIP** contains the entire repository. If you downloaded it that way, extract it and run just the last command inside the project folder. Packaging uses only the Python standard library.
 
-Using another agent that supports skills? Copy both directories under [skills](skills/) into the same skills folder. Keep them together so Thumbnail can find Studio’s design references.
+For other agents that support skills, copy both folders under [skills](skills/) into the same skills directory. Thumbnail reads design references from Studio, so keep them together.
 
-## Try a prompt
+## Try it
+
+Select **Open Thumbnail** or **Thumbnail** and try the prompt behind the image above.
 
 > Create a YouTube thumbnail for my video titled “I Survived 30 Days in the Mountains”.
 
-Or give it more direction.
+For more control, describe the shot and quote any words you want on the image.
 
-> I turned a closet into a recording booth. Show the same mic surrounded by winter coats. Use exactly “SAME MIC?” in large letters. Keep my face out of it.
+> I turned a closet into a recording booth. Show a studio mic surrounded by winter coats. Use exactly “SAME MIC?” in large letters. Keep my face out of it.
 
-Attach a photo if you want your own likeness. For a recurring character, include a reference and specify what should stay the same.
+Attach a photo for your likeness or a reference for a recurring character. If your agent doesn’t offer slash commands, ask in plain language.
 
-| What you want | Shortcut | What you get |
+| I want to… | Shortcut | Result |
 | --- | --- | --- |
-| Make a thumbnail | `/thumbnail` | One image |
-| Test different ideas | `/thumbnail abc` | Three separate images with different concepts |
-| Get feedback | `/thumbnail critique` | A prioritized list of fixes for your image |
-| Plan a shoot or generation | `/thumbnail prompt` | Written prompts only |
-| Edit a reference | `/thumbnail remix` | A variation that keeps the details you specify |
-| Work with layers | `/thumbnail studio` or `/open-thumbnail` | Art direction, editable projects, and technical checks with local tools |
+| Make one thumbnail | `/thumbnail` | One 16:9 image |
+| Compare ideas | `/thumbnail abc` | Three distinct images |
+| Check an existing design | `/thumbnail critique` | Feedback and fixes in priority order |
+| Write a prompt | `/thumbnail prompt` | Text only |
+| Edit a reference | `/thumbnail remix` | One variation that keeps your specified details |
+| Work with layers | `/thumbnail studio` or `/open-thumbnail` | Editable projects, audits, and exports with local tools |
 
-These shortcuts describe requests to the agent. Some hosts add a plugin prefix or hide slash commands. Selecting the skill and asking in plain language works too.
+## Gallery
+
+The same mountain title led to two more takes. Antigravity showed how small the shelter was. Studio in Codex turned the shelter itself into a question.
+
+| Antigravity · No text | Codex · Studio |
+| :---: | :---: |
+| ![A climber kneels beside a glowing orange tent under a snow-covered ridge](examples/gallery/ridge-camp.jpg) | ![A climber shelters by a campfire beneath the word HOME?](examples/gallery/mountain-home.png) |
+
+You can also render these two designs locally with the Studio CLI. Follow the links to open the editable source.
+
+| [The Vanishing Island · HTML](examples/showcases/doc_editorial.html) | [Same Desk · Variant B](examples/build.json) |
+| :---: | :---: |
+| ![A marked map and the headline It Never Existed](examples/gallery/vanishing-island.png) | ![A home recording desk before and after a lighting makeover](examples/gallery/same-desk.png) |
 
 ## Studio
 
-[Thumbnail](skills/thumbnail/SKILL.md) is the quick path to an image. Choose [Studio](skills/open-thumbnail/SKILL.md) when you want to edit the composition, compare designs at phone size, or export layers. Without local tools, Studio can still provide creative direction and use the host’s image generator.
+Use [Thumbnail](skills/thumbnail/SKILL.md) for a quick image. Choose [Studio](skills/open-thumbnail/SKILL.md) to compare designs at phone size, edit HTML and CSS, or export six raster layers to a PSD. Without local tools, Studio can still help with the concept and use your agent’s image generator.
 
-For local production, start in the [source checkout](#plugin-zip) with Python 3.10 or newer. Create and activate a virtual environment.
+<details>
+<summary><strong>Set up the optional Python CLI and build the demo</strong></summary>
+
+Start in the [source checkout](#plugin-zip) with Python 3.10 or newer. Create and activate a virtual environment.
 
 | Shell | Create | Activate |
 | --- | --- | --- |
@@ -88,37 +150,28 @@ python -m pip install .
 open-thumbnail doctor
 ```
 
-If the browser check fails, run `python -m playwright install chromium` and repeat `open-thumbnail doctor`. The bundled demo uses local artwork and needs no provider key.
+If the browser check fails, run `python -m playwright install chromium` and repeat `open-thumbnail doctor`. The demo uses local artwork and needs no provider key. Choose a new or empty output folder.
 
 ```sh
 open-thumbnail build examples/build.json -o outputs/first-run --layers
 ```
 
-Open `outputs/first-run/export/comparison_sheet_blind.png`. Look at the smallest row first. Which design can you understand before reading the title? Then check `outputs/first-run/export/packaging.md` for the title pairings.
+Open `outputs/first-run/export/comparison_sheet_blind.png` and compare the smallest previews. Then read the matching titles in `outputs/first-run/export/packaging.md`. Scores check contrast, clutter, and safe zones. They don’t predict click-through rate.
 
-The [Studio walkthrough](examples/README.md) covers editing, six-layer PSD export, and custom designs. The [CLI reference](skills/open-thumbnail/cli.md) lists every command. Scores measure things like contrast, clutter, and overlap with the duration badge. They don’t predict click-through rate.
+</details>
+
+[Studio walkthrough](examples/README.md) · [CLI reference](skills/open-thumbnail/cli.md)
 
 ## Privacy and artwork
 
-- Keep drafts, scripts, channel data, and exports in the ignored `outputs/` directory. Store API keys in environment variables.
-- Only render HTML and assets you trust. Local HTML can reference files on your machine. Check exported projects and logs before sharing them.
-- Your agent and any image provider you choose may process uploaded material. Stock searches and model downloads use the network. Check the source license and attribution requirements before publishing downloaded artwork.
+Keep unpublished work in the ignored `outputs/` folder and keys in environment variables. Only render HTML you trust. Your agent and image providers may process uploaded material. Review exports for private details and check artwork licenses before publishing. See the [security policy](SECURITY.md) for safe reporting.
 
 ## Contribute
 
-Found a bad crop, an install issue, or a prompt that went sideways? [Open an issue](https://github.com/abhiradar/open-thumbnail/issues) with your host, what you tried, and what happened. Remove personal details and keys. For a visual issue, a small example you’re comfortable sharing helps.
+Forks and focused pull requests are welcome. There’s no guarantee of review or a merge. The [contribution guide](CONTRIBUTING.md) covers setup, testing, and what to include. For troubleshooting, start with [common issues](SUPPORT.md).
 
-For code changes, use the virtual environment above and run these checks from the repository root.
-
-```sh
-python -m pip install -e ".[dev]"
-python -m pytest -q
-python -m ruff check .
-python scripts/package_plugin.py
-```
-
-For skill changes, also run the [routing checks](tests/routing.md) in a fresh agent session. The benchmark generates its own fixtures. Keep generated images and reports out of pull requests.
+[Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [CI results](https://github.com/abhiradar/open-thumbnail/actions/workflows/ci.yml)
 
 ## License
 
-The code and documentation use the [MIT License](LICENSE). The bundled fonts use the SIL Open Font License 1.1. See the notices for [Anton](src/open_thumbnail/templates/fonts/OFL-Anton.txt), [Barlow Condensed](src/open_thumbnail/templates/fonts/OFL-BarlowCondensed.txt), and [Inter](src/open_thumbnail/templates/fonts/OFL-Inter.txt). Third-party artwork keeps its original license.
+Code and documentation use the [MIT License](LICENSE). The bundled fonts use the SIL Open Font License 1.1. See the notices for [Anton](src/open_thumbnail/templates/fonts/OFL-Anton.txt), [Barlow Condensed](src/open_thumbnail/templates/fonts/OFL-BarlowCondensed.txt), and [Inter](src/open_thumbnail/templates/fonts/OFL-Inter.txt). Third-party artwork keeps its original license.

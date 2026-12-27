@@ -1,0 +1,28 @@
+name: Improvement idea
+description: Suggest a specific change to a workflow, design, or guide.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are here for others to build on. There is no planned feature schedule.
+        If you want to send a patch, see [Contributing](https://github.com/abhiradar/open-thumbnail/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe one task and where the current workflow gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you change?
+      description: Give a small example of the behavior, output, or wording you want.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How could someone check the improvement?
+      description: A shareable prompt, comparison, or test case helps. Leave out private material.
