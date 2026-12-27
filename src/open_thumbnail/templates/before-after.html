@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Before vs After</title>
+  <style>
+    {{BASE_CSS}}
+    :root {
+      --ot-bg: {{BG_COLOR}};
+      --ot-accent: {{ACCENT_COLOR}};
+      --ot-accent-ink: {{ACCENT_PILL_INK}};
+      --ot-accent-pill: {{ACCENT_PILL_BG}};
+      --ot-accent-2: {{ACCENT_SECONDARY}};
+      --ot-accent-2-ink: {{ACCENT_SECONDARY_PILL_INK}};
+      --ot-accent-2-pill: {{ACCENT_SECONDARY_PILL_BG}};
+      --ot-font-display: {{FONT_DISPLAY_CSS}};
+      --ot-font-display-weight: {{FONT_DISPLAY_WEIGHT}};
+    }
+    /* Crisp split comparison magazine cover: clean white/accent seam, bold contrast badges, unobstructed focal halves */
+    .split-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 0;
+    }
+    .pane {
+      position: relative;
+      overflow: hidden;
+    }
+    .pane img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pane-before {
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 18px, transparent 18px 36px),
+        linear-gradient(155deg, #2b2d34 0%, #191b20 100%);
+      filter: saturate(0.68) contrast(0.95);
+    }
+    .pane-after {
+      background:
+        radial-gradient(circle at 60% 45%, color-mix(in srgb, var(--ot-accent-2) 38%, transparent), transparent 62%),
+        linear-gradient(155deg, #0c2340 0%, #09162b 100%);
+    }
+    .divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 3px);
+      width: 6px;
+      background: #ffffff;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.72);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .arrow-orb {
+      position: absolute;
+      left: 50%;
+      top: 74%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #0b1220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ot-font-sans);
+      font-weight: 900;
+      font-size: 42px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+      border: 5px solid var(--ot-accent);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .label-pill {
+      position: absolute;
+      top: 26px;
+      z-index: 6;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: var(--ot-font-sans);
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .label-before {
+      left: 30px;
+      background: #18181b;
+      color: #f4f4f5;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+    }
+    .label-after {
+      right: 30px;
+      background: var(--ot-accent-2-pill);
+      color: var(--ot-accent-2-ink);
+      border: 2px solid color-mix(in srgb, var(--ot-accent-2) 70%, #ffffff);
+    }
+    .hook-wrap {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      max-width: 1080px;
+      text-align: center;
+      z-index: 6;
+    }
+    .kicker {
+      margin-bottom: 12px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      border-radius: 8px;
+      font-size: 22px;
+      padding: 8px 18px;
+    }
+    .hook {
+      font-size: {{HEADLINE_FONT_PX}}px;
+      line-height: 0.92;
+      color: #ffffff;
+      text-shadow:
+        0 6px 26px rgba(0, 0, 0, 0.85),
+        0 2px 6px rgba(0, 0, 0, 0.72);
+    }
+    .sub-pill {
+      margin-top: 14px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      background: rgba(11, 18, 32, 0.92);
+      color: #ffffff;
+      border: 2px solid var(--ot-accent);
+      font-size: 30px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+    }
+    .ot-canvas[data-ot-zero-text="true"] .arrow-orb {
+      top: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas ot-border-parity-dark" data-ot-canvas {{CANVAS_DATA_ATTRS}}>
+    <div class="split-wrap" data-ot-layer="background">
+      <div class="pane pane-before" data-ot-focal="before">{{BEFORE_IMAGE_TAG}}</div>
+      <div class="pane pane-after" data-ot-focal="after">{{AFTER_IMAGE_TAG}}</div>
+    </div>
+    <div class="procedural-layer" data-ot-layer="midground">{{PROCEDURAL_ART_BLOCK}}</div>
+    <div class="ot-scrim-top" style="opacity: 0.86" data-ot-layer="lighting"></div>
+    <div class="divider" data-ot-layer="midground"></div>
+    <div class="arrow-orb" aria-hidden="true" data-ot-layer="midground">→</div>
+
+    {{BEFORE_LABEL_BLOCK}}
+    {{AFTER_LABEL_BLOCK}}
+
+    <div class="hook-wrap" data-ot-layer="text">{{HOOK_INNER_HTML}}</div>
+  </div>
+</body>
+</html>

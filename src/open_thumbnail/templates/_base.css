@@ -1,0 +1,329 @@
+/* open-thumbnail shared studio design tokens, selective compositing craft helpers, & offline SIL OFL font faces */
+@font-face {
+  font-family: "Inter";
+  src: url("{{FONT_BASE_URI}}/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("{{FONT_BASE_URI}}/inter-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("{{FONT_BASE_URI}}/inter-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("{{FONT_BASE_URI}}/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("{{FONT_BASE_URI}}/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("{{FONT_BASE_URI}}/barlow-condensed-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("{{FONT_BASE_URI}}/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ot-w: 1280px;
+  --ot-h: 720px;
+  --ot-bg: #0b1220;
+  --ot-accent: #ff5232;
+  --ot-accent-ink: #0b1220;
+  --ot-accent-2: #00d1ff;
+  --ot-accent-2-ink: #06131f;
+  --ot-ink: #ffffff;
+  --ot-ink-warm: #f8f4ec;
+  --ot-ink-dark: #0f172a;
+  --ot-font-display: "Barlow Condensed", "Anton", "Inter", system-ui, sans-serif;
+  --ot-font-display-weight: 900;
+  --ot-font-sans: "Inter", system-ui, sans-serif;
+  --ot-badge-w: 230px;
+  --ot-badge-h: 122px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: var(--ot-w);
+  height: var(--ot-h);
+  overflow: hidden;
+  background: var(--ot-bg);
+  font-family: var(--ot-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ot-canvas {
+  position: relative;
+  width: var(--ot-w);
+  height: var(--ot-h);
+  overflow: hidden;
+  background: var(--ot-bg);
+}
+
+/* Crisp dark-mode / light-mode border parity helpers (prevent outer-edge melt on #0F0F0F or #FFFFFF) */
+.ot-border-parity::after,
+.ot-border-parity-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: 90;
+}
+
+.ot-border-parity-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+  pointer-events: none;
+  z-index: 90;
+}
+
+.ot-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.ot-scrim-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(6, 10, 20, 0.92) 0%,
+    rgba(6, 10, 20, 0.72) 40%,
+    rgba(6, 10, 20, 0.14) 70%,
+    rgba(6, 10, 20, 0.03) 100%
+  );
+  pointer-events: none;
+}
+
+.ot-scrim-top {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 20, 0.84) 0%,
+    rgba(6, 10, 20, 0.42) 34%,
+    rgba(6, 10, 20, 0) 62%
+  );
+  pointer-events: none;
+}
+
+.ot-scrim-vignette,
+.ot-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 58% 48%,
+    rgba(0, 0, 0, 0) 36%,
+    rgba(4, 7, 15, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+/* Selective compositing craft helpers (apply selectively where warranted, never indiscriminately) */
+.ot-contact-shadow {
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+.ot-rim-warm {
+  filter:
+    drop-shadow(6px -4px 16px rgba(255, 138, 66, 0.46))
+    drop-shadow(-12px 14px 32px rgba(0, 0, 0, 0.62));
+}
+
+.ot-rim-cool {
+  filter:
+    drop-shadow(-6px -4px 16px rgba(56, 189, 248, 0.48))
+    drop-shadow(12px 14px 32px rgba(0, 0, 0, 0.62));
+}
+
+.ot-feathered-edge {
+  -webkit-mask-image: radial-gradient(ellipse 92% 94% at 50% 48%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 94% at 50% 48%, #000 78%, transparent 100%);
+}
+
+.ot-film-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background-image:
+    repeating-radial-gradient(circle at 17% 32%, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0.85) 1px, transparent 1px, transparent 4px),
+    repeating-radial-gradient(circle at 83% 68%, rgba(0, 0, 0, 0.7) 0, rgba(0, 0, 0, 0.7) 1px, transparent 1px, transparent 5px);
+  background-size: 9px 9px, 11px 11px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.ot-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  pointer-events: none;
+}
+
+.ot-grid-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.ot-headline {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-weight: var(--ot-font-display-weight);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  color: var(--ot-ink);
+  overflow-wrap: break-word;
+  text-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.68),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.ot-subhead {
+  display: inline-block;
+  margin: 0;
+  font-family: var(--ot-font-sans);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.ot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: var(--ot-font-sans);
+  font-weight: 900;
+  font-size: 25px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ot-subject-cutout {
+  position: absolute;
+  bottom: 0;
+  right: 26px;
+  height: 94%;
+  max-width: 56%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(-14px 12px 34px rgba(0, 0, 0, 0.65));
+}
+
+.ot-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+  color: #f8fafc;
+}
+
+.ot-callout-avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--ot-accent-ink);
+  background: var(--ot-accent);
+}
+
+.ot-callout-author {
+  font-size: 18px;
+  font-weight: 800;
+  color: #cbd5e1;
+  line-height: 1.2;
+}
+
+.ot-callout-body {
+  margin-top: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.18;
+}
+
+.ot-callout-meta {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+/* Zero-text presentation mode: let visual art breathe with lighter scrims */
+.ot-canvas[data-ot-zero-text="true"] .ot-scrim-left,
+.ot-canvas[data-ot-zero-text="true"] .ot-scrim-top {
+  opacity: 0.14;
+}
+
+.ot-canvas .hook-wrap:empty,
+.ot-canvas .callout-pos:empty,
+.ot-canvas .procedural-layer:empty {
+  display: none;
+}
+
+.procedural-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}

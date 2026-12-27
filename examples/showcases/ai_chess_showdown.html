@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Chess Showdown — Illegal Move?</title>
+  <style>
+    /* Dramatic warm-vs-cool grandmaster showdown: custom procedural SVG perspective board, zero copyrighted logos */
+    :root {
+      --obsidian: #05080f;
+      --warm: #ff6b35;
+      --warm-bright: #ffb07c;
+      --cool: #18d4e8;
+      --cool-bright: #a5f3fc;
+    }
+    .ot-canvas {
+      background:
+        radial-gradient(ellipse 52% 68% at 22% 58%, rgba(255, 107, 53, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 52% 68% at 78% 58%, rgba(24, 212, 232, 0.32) 0%, transparent 62%),
+        linear-gradient(180deg, #070b14 0%, #0d1322 52%, #05070d 100%);
+    }
+    .volumetric-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        conic-gradient(from 142deg at 14% -8%, transparent 0deg, rgba(255, 122, 68, 0.22) 14deg, transparent 30deg),
+        conic-gradient(from 188deg at 86% -8%, transparent 0deg, rgba(24, 212, 232, 0.22) 14deg, transparent 30deg);
+    }
+    .board-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    .top-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 15, 0.88) 0%, rgba(5, 8, 15, 0.32) 34%, transparent 56%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hero-copy {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      text-align: center;
+      z-index: 6;
+    }
+    .duel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 22px;
+      border-radius: 9999px;
+      background: rgba(8, 12, 22, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 21px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+    }
+    .dot-warm {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--warm);
+      box-shadow: 0 0 12px var(--warm);
+    }
+    .dot-cool {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--cool);
+      box-shadow: 0 0 12px var(--cool);
+    }
+    .headline {
+      margin: 0;
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-weight: 400;
+      font-size: 118px;
+      line-height: 0.9;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.88),
+        0 2px 6px rgba(0, 0, 0, 0.72);
+    }
+    .headline .qmark {
+      color: #ff6b35;
+      text-shadow:
+        0 0 28px rgba(255, 107, 53, 0.75),
+        0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+    .side-tag {
+      position: absolute;
+      top: 292px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 6;
+    }
+    .tag-warm {
+      left: 56px;
+      background: rgba(16, 10, 8, 0.84);
+      color: var(--warm-bright);
+      border: 2px solid var(--warm);
+      box-shadow: 0 0 28px rgba(255, 107, 53, 0.35);
+    }
+    .tag-cool {
+      right: 56px;
+      background: rgba(6, 16, 22, 0.84);
+      color: var(--cool-bright);
+      border: 2px solid var(--cool);
+      box-shadow: 0 0 28px rgba(24, 212, 232, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas ot-border-parity-dark" data-ot-canvas>
+    <div class="volumetric-beams" data-ot-layer="lighting"></div>
+
+    <!-- Full-bleed perspective SVG chessboard + dramatic opposing kings + glowing illegal move arc -->
+    <div class="board-stage" data-ot-layer="subject" data-ot-focal="chess-duel">
+      <svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg" aria-label="Perspective chessboard duel between warm and cool AI sides">
+        <defs>
+          <linearGradient id="warmPiece" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0%" stop-color="#ffd5bd" />
+            <stop offset="38%" stop-color="#ff6b35" />
+            <stop offset="100%" stop-color="#451208" />
+          </linearGradient>
+          <linearGradient id="coolPiece" x1="1" y1="0" x2="0" y2="0.4">
+            <stop offset="0%" stop-color="#d2faff" />
+            <stop offset="38%" stop-color="#18d4e8" />
+            <stop offset="100%" stop-color="#062c38" />
+          </linearGradient>
+          <linearGradient id="boardBase" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2a1612" />
+            <stop offset="50%" stop-color="#121826" />
+            <stop offset="100%" stop-color="#0b2430" />
+          </linearGradient>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ff6b35" />
+            <stop offset="50%" stop-color="#ffe4b5" />
+            <stop offset="100%" stop-color="#18d4e8" />
+          </linearGradient>
+          <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="pieceShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000000" flood-opacity="0.72" />
+          </filter>
+          <radialGradient id="clashGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.85" />
+            <stop offset="40%" stop-color="#ff6b35" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g transform="translate(0, 32)">
+        <!-- Horizon glow under board -->
+        <ellipse cx="640" cy="430" rx="560" ry="110" fill="rgba(255,150,100,0.08)" />
+        <ellipse cx="640" cy="520" rx="640" ry="150" fill="url(#boardBase)" opacity="0.5" />
+
+        <!-- Perspective 8x4 visible chessboard rows -->
+        <g transform="translate(0, 0)">
+          <!-- Row 0 (far) y=380 -> 418 -->
+          <polygon points="290,380 377.5,380 356,418 250,418" fill="#1d2433" />
+          <polygon points="377.5,380 465,380 462,418 356,418" fill="#d8cfc6" fill-opacity="0.18" />
+          <polygon points="465,380 552.5,380 568,418 462,418" fill="#151c29" />
+          <polygon points="552.5,380 640,380 640,418 568,418" fill="#d8cfc6" fill-opacity="0.2" />
+          <polygon points="640,380 727.5,380 712,418 640,418" fill="#151c29" />
+          <polygon points="727.5,380 815,380 818,418 712,418" fill="#cbe8ee" fill-opacity="0.2" />
+          <polygon points="815,380 902.5,380 924,418 818,418" fill="#111a26" />
+          <polygon points="902.5,380 990,380 1030,418 924,418" fill="#cbe8ee" fill-opacity="0.18" />
+
+          <!-- Row 1 y=418 -> 468 -->
+          <polygon points="250,418 356,418 326,468 194,468" fill="#efd3c2" fill-opacity="0.24" />
+          <polygon points="356,418 462,418 456,468 326,468" fill="#161d2b" />
+          <polygon points="462,418 568,418 568,468 456,468" fill="#f0d9c8" fill-opacity="0.26" />
+          <polygon points="568,418 640,418 640,468 568,468" fill="#141b28" />
+          <polygon points="640,418 712,418 712,468 640,468" fill="#c6f0f7" fill-opacity="0.24" />
+          <polygon points="712,418 818,418 824,468 712,468" fill="#0f1b28" />
+          <polygon points="818,418 924,418 954,468 824,468" fill="#c6f0f7" fill-opacity="0.26" />
+          <polygon points="924,418 1030,418 1086,468 954,468" fill="#0d1824" />
+
+          <!-- Row 2 y=468 -> 536 -->
+          <polygon points="194,468 326,468 286,536 120,536" fill="#1d181a" />
+          <polygon points="326,468 456,468 446,536 286,536" fill="#f2d5be" fill-opacity="0.34" />
+          <polygon points="456,468 568,468 568,536 446,536" fill="#141a27" />
+          <polygon points="568,468 640,468 640,536 568,536" fill="#fde3cb" fill-opacity="0.3" />
+          <polygon points="640,468 712,468 712,536 640,536" fill="#0e1b26" />
+          <polygon points="712,468 824,468 834,536 712,536" fill="#b4f2fb" fill-opacity="0.3" />
+          <polygon points="824,468 954,468 994,536 834,536" fill="#0d1724" />
+          <polygon points="954,468 1086,468 1160,536 994,536" fill="#b4f2fb" fill-opacity="0.32" />
+
+          <!-- Row 3 (near) y=536 -> 630 -->
+          <polygon points="120,536 286,536 226,630 22,630" fill="#ffbfa0" fill-opacity="0.32" />
+          <polygon points="286,536 446,536 426,630 226,630" fill="#16141a" />
+          <polygon points="446,536 568,536 568,630 426,630" fill="#ffd2b8" fill-opacity="0.38" />
+          <polygon points="568,536 640,536 640,630 568,630" fill="#141926" />
+          <polygon points="640,536 712,536 712,630 640,630" fill="#9ef0fc" fill-opacity="0.34" />
+          <polygon points="712,536 834,536 854,630 712,630" fill="#0c1926" />
+          <polygon points="834,536 994,536 1054,630 854,630" fill="#a2f2fd" fill-opacity="0.34" />
+          <polygon points="994,536 1160,536 1258,630 1054,630" fill="#0b1522" />
+
+          <!-- Highlighted illegal target square glow -->
+          <polygon points="712,468 824,468 834,536 712,536" fill="#ff6b35" fill-opacity="0.38" stroke="#ffb07c" stroke-width="4" filter="url(#glowSoft)" />
+          <!-- Highlighted origin square glow -->
+          <polygon points="326,468 456,468 446,536 286,536" fill="#ff6b35" fill-opacity="0.22" stroke="#ff6b35" stroke-width="3" />
+
+          <!-- Crisp board bevel edge -->
+          <polygon points="22,630 1258,630 1258,646 22,646" fill="#0a0e18" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        </g>
+
+        <!-- Glowing illegal move trajectory arc (clearly originates beside warm king) -->
+        <path d="M 432 454 Q 604 198 764 468" fill="none" stroke="url(#arcGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 14" filter="url(#glowSoft)" />
+        <polygon points="776,478 738,452 776,436" fill="#ffe4b5" filter="url(#glowSoft)" />
+
+        <!-- Distant neutral silhouette pawns for scale/depth -->
+        <g opacity="0.52">
+          <path d="M 526 394 L 548 394 L 542 356 C 549 348, 546 336, 537 336 C 528 336, 525 348, 532 356 Z" fill="#ffb07c" />
+          <path d="M 732 394 L 754 394 L 748 356 C 755 348, 752 336, 743 336 C 734 336, 731 348, 738 356 Z" fill="#a5f3fc" />
+        </g>
+
+        <!-- Fallen stunned pawn on center -->
+        <g transform="translate(612, 546) rotate(72)" filter="url(#pieceShadow)" opacity="0.9">
+          <rect x="-18" y="34" width="36" height="10" rx="4" fill="#334155" />
+          <path d="M -14 34 L -6 -4 L 6 -4 L 14 34 Z" fill="#475569" />
+          <circle cx="0" cy="-14" r="14" fill="#64748b" />
+        </g>
+
+        <!-- Left Hero: Warm Coral-Amber King (clean geometric silhouette) -->
+        <g transform="translate(362, 502)" filter="url(#pieceShadow)">
+          <!-- Ground reflection & contact shadow -->
+          <ellipse cx="0" cy="14" rx="76" ry="18" fill="rgba(255,107,53,0.45)" />
+          <ellipse cx="0" cy="12" rx="58" ry="12" fill="rgba(0,0,0,0.72)" />
+          <!-- Base -->
+          <rect x="-66" y="-8" width="132" height="22" rx="10" fill="url(#warmPiece)" stroke="#ffd5bd" stroke-width="2" />
+          <rect x="-52" y="-28" width="104" height="22" rx="6" fill="url(#warmPiece)" />
+          <!-- Torso -->
+          <path d="M -42 -28 C -28 -86, -24 -128, -32 -168 L 32 -168 C 24 -128, 28 -86, 42 -28 Z" fill="url(#warmPiece)" stroke="#ffb07c" stroke-width="1.5" />
+          <!-- Collar -->
+          <rect x="-46" y="-178" width="92" height="16" rx="8" fill="#ffd5bd" />
+          <!-- Crown -->
+          <path d="M -42 -178 L -54 -226 L 54 -226 L 42 -178 Z" fill="url(#warmPiece)" stroke="#ffd5bd" stroke-width="2" />
+          <!-- Cross finial -->
+          <rect x="-10" y="-286" width="20" height="64" rx="4" fill="#ffd5bd" />
+          <rect x="-32" y="-268" width="64" height="18" rx="4" fill="#ffd5bd" />
+        </g>
+
+        <!-- Right Hero: Electric Cool Cyan King -->
+        <g transform="translate(918, 502)" filter="url(#pieceShadow)">
+          <ellipse cx="0" cy="14" rx="76" ry="18" fill="rgba(24,212,232,0.45)" />
+          <ellipse cx="0" cy="12" rx="58" ry="12" fill="rgba(0,0,0,0.72)" />
+          <rect x="-66" y="-8" width="132" height="22" rx="10" fill="url(#coolPiece)" stroke="#d2faff" stroke-width="2" />
+          <rect x="-52" y="-28" width="104" height="22" rx="6" fill="url(#coolPiece)" />
+          <path d="M -42 -28 C -28 -86, -24 -128, -32 -168 L 32 -168 C 24 -128, 28 -86, 42 -28 Z" fill="url(#coolPiece)" stroke="#a5f3fc" stroke-width="1.5" />
+          <rect x="-46" y="-178" width="92" height="16" rx="8" fill="#d2faff" />
+          <path d="M -42 -178 L -54 -226 L 54 -226 L 42 -178 Z" fill="url(#coolPiece)" stroke="#d2faff" stroke-width="2" />
+          <rect x="-10" y="-286" width="20" height="64" rx="4" fill="#d2faff" />
+          <rect x="-32" y="-268" width="64" height="18" rx="4" fill="#d2faff" />
+        </g>
+
+        <!-- Subtle center clash flare -->
+        <circle cx="640" cy="316" r="88" fill="url(#clashGlow)" opacity="0.65" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="top-scrim" data-ot-layer="lighting"></div>
+
+    <div class="hero-copy" data-ot-layer="text">
+      <div class="duel-pill" data-ot-text="badge"><span class="dot-warm"></span>AI VS AI · TURN 14<span class="dot-cool"></span></div>
+      <h1 class="headline" data-ot-text="primary">ILLEGAL MOVE<span class="qmark">?</span></h1>
+    </div>
+
+    <div class="side-tag tag-warm" data-ot-layer="callouts" data-ot-text="side-a">ENGINE A</div>
+    <div class="side-tag tag-cool" data-ot-layer="callouts" data-ot-text="side-b">ENGINE B</div>
+  </div>
+</body>
+</html>

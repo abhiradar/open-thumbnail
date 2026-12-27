@@ -1,0 +1,13 @@
+{
+  "name": "open-thumbnail",
+  "displayName": "Open Thumbnail",
+  "version": "0.1.0",
+  "description": "Describe your video to create one YouTube thumbnail with native image generation. Use Thumbnail for alternatives, feedback, prompts or remixes. Choose Studio for editable projects, layers and technical audits.",
+  "author": {
+    "name": "Open Thumbnail contributors",
+    "url": "https://github.com/abhiradar/open-thumbnail"
+  },
+  "homepage": "https://github.com/abhiradar/open-thumbnail",
+  "license": "MIT",
+  "keywords": ["youtube", "thumbnails", "image-generation", "design", "remix", "ab-testing", "studio"]
+}

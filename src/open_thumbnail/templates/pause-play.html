@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pause and Play</title>
+  <style>
+    {{BASE_CSS}}
+    :root {
+      --ot-bg: {{BG_COLOR}};
+      --ot-accent: {{ACCENT_COLOR}};
+      --ot-accent-ink: {{ACCENT_PILL_INK}};
+      --ot-accent-pill: {{ACCENT_PILL_BG}};
+      --ot-accent-2: {{ACCENT_SECONDARY}};
+      --ot-accent-2-ink: {{ACCENT_SECONDARY_PILL_INK}};
+      --ot-accent-2-pill: {{ACCENT_SECONDARY_PILL_BG}};
+      --ot-font-display: {{FONT_DISPLAY_CSS}};
+      --ot-font-display-weight: {{FONT_DISPLAY_WEIGHT}};
+    }
+    /* Freeze-frame esports / action HUD: skewed badges, viewfinder brackets, tactical cyan/accent telemetry */
+    .scene-bg {
+      background:
+        radial-gradient(circle at 66% 48%, color-mix(in srgb, var(--ot-accent) 28%, transparent), transparent 54%),
+        radial-gradient(circle at 22% 80%, color-mix(in srgb, var(--ot-accent-2) 20%, transparent), transparent 50%),
+        linear-gradient(148deg, #0d0a1a 0%, #1c1028 56%, #0b1424 100%);
+    }
+    .vf-corner {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-color: color-mix(in srgb, var(--ot-accent-2) 78%, #ffffff);
+      border-style: solid;
+      border-width: 0;
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .vf-tl { top: 24px; left: 24px; border-top-width: 4px; border-left-width: 4px; }
+    .vf-tr { top: 24px; right: 24px; border-top-width: 4px; border-right-width: 4px; }
+    .vf-bl { bottom: 24px; left: 24px; border-bottom-width: 4px; border-left-width: 4px; }
+    .vf-br { bottom: 24px; right: 24px; border-bottom-width: 4px; border-right-width: 4px; }
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      pointer-events: none;
+    }
+    .play-ring {
+      position: absolute;
+      left: 62%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 144px;
+      height: 144px;
+      border-radius: 9999px;
+      background: rgba(11, 18, 32, 0.36);
+      border: 5px solid #ffffff;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 10px color-mix(in srgb, var(--ot-accent-2) 28%, transparent),
+        0 18px 50px rgba(0, 0, 0, 0.6);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .play-tri {
+      width: 0;
+      height: 0;
+      margin-left: 12px;
+      border-top: 28px solid transparent;
+      border-bottom: 28px solid transparent;
+      border-left: 48px solid #ffffff;
+    }
+    .hook-wrap {
+      position: absolute;
+      left: 62px;
+      top: 56px;
+      max-width: 620px;
+      z-index: 6;
+    }
+    .kicker {
+      margin-bottom: 16px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 4px;
+      padding: 9px 20px;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      transform: skewX(-10deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .hook {
+      font-size: {{HEADLINE_FONT_PX}}px;
+      line-height: 0.9;
+      color: #ffffff;
+      font-style: italic;
+      text-shadow:
+        5px 5px 0 color-mix(in srgb, var(--ot-accent) 65%, #000000),
+        0 14px 32px rgba(0, 0, 0, 0.72);
+    }
+    .sub-pill {
+      margin-top: 20px;
+      padding: 11px 24px;
+      border-radius: 4px;
+      transform: skewX(-10deg);
+      background: var(--ot-accent-2-pill);
+      color: var(--ot-accent-2-ink);
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .scrub-track {
+      position: absolute;
+      left: 48px;
+      right: 260px;
+      bottom: 42px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .scrub-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--ot-accent-2), var(--ot-accent));
+      position: relative;
+    }
+    .scrub-fill::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid var(--ot-accent);
+    }
+    .ot-subject-cutout {
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas scene-bg ot-border-parity-dark" data-ot-canvas {{CANVAS_DATA_ATTRS}}>
+    {{BG_IMAGE_TAG}}
+    <div class="procedural-layer" data-ot-layer="midground">{{PROCEDURAL_ART_BLOCK}}</div>
+    <div class="scanlines" data-ot-layer="lighting"></div>
+    <div class="ot-scrim-vignette" data-ot-layer="lighting"></div>
+    <div class="ot-scrim-left" style="opacity: 0.62" data-ot-layer="lighting"></div>
+    {{SUBJECT_BLOCK}}
+
+    <div class="vf-corner vf-tl" data-ot-layer="midground"></div>
+    <div class="vf-corner vf-tr" data-ot-layer="midground"></div>
+    <div class="vf-corner vf-bl" data-ot-layer="midground"></div>
+    <div class="vf-corner vf-br" data-ot-layer="midground"></div>
+
+    <div class="play-ring" data-ot-focal="play-cue" data-ot-layer="midground"><div class="play-tri"></div></div>
+    <div class="scrub-track" data-ot-layer="midground"><div class="scrub-fill"></div></div>
+
+    <div class="hook-wrap" data-ot-layer="text">{{HOOK_INNER_HTML}}</div>
+  </div>
+</body>
+</html>

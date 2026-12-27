@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thumbnail"
+  short_description: "Create a thumbnail, compare ideas, review or remix"
+  default_prompt: "Make a YouTube thumbnail for my video about turning a closet into a recording booth. Use SAME MIC?"

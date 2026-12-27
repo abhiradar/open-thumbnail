@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Zero-Text Cinematic Lighting Showcase</title>
+  <style>
+    /* Zero-text visual story: raw flat room lighting diagonally swept away by crisp cinematic key + teal rim */
+    .flat-side,
+    .cinema-side {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .flat-side img,
+    .cinema-side img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .flat-side img {
+      filter: grayscale(0.88) brightness(0.66) contrast(0.76) blur(0.8px);
+      clip-path: polygon(0 0, 56% 0, 38% 100%, 0 100%);
+    }
+    .cinema-side img {
+      filter: saturate(1.28) contrast(1.16) brightness(1.06);
+      clip-path: polygon(56% 0, 100% 0, 100% 100%, 38% 100%);
+    }
+    .light-beam {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 62% at 68% 48%, rgba(255, 160, 82, 0.24) 0%, transparent 62%),
+        radial-gradient(ellipse 38% 58% at 88% 72%, rgba(0, 209, 255, 0.28) 0%, transparent 65%);
+      z-index: 3;
+    }
+    /* Razor crisp diagonal shutter wipe line separating flat vs cinematic */
+    .wipe-line {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .vignette-soft {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 48%, transparent 48%, rgba(4, 7, 14, 0.56) 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas ot-border-parity-dark" data-ot-canvas data-ot-zero-text="true">
+    <div class="flat-side" data-ot-layer="background" data-ot-focal="flat-frame">
+      <img src="../demo_assets/after_clean.jpg" alt="Flat ambient desk lighting" />
+    </div>
+    <div class="cinema-side" data-ot-layer="subject" data-ot-focal="cinema-frame">
+      <img src="../demo_assets/after_clean.jpg" alt="Cinematic lit desk studio" />
+    </div>
+    <div class="light-beam" data-ot-layer="lighting"></div>
+    <svg class="wipe-line" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg" data-ot-layer="midground">
+      <defs>
+        <linearGradient id="beamLine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.92" />
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.92" />
+        </linearGradient>
+        <filter id="beamGlow" x="-40%" y="-10%" width="180%" height="120%">
+          <feGaussianBlur stdDeviation="8" result="g" />
+          <feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <line x1="716.8" y1="0" x2="486.4" y2="720" stroke="url(#beamLine)" stroke-width="5" filter="url(#beamGlow)" />
+      <circle cx="601.6" cy="360" r="24" fill="#0b1220" fill-opacity="0.72" stroke="#ffffff" stroke-width="3" />
+      <polygon points="596,349 614,360 596,371" fill="#ffffff" />
+    </svg>
+    <div class="vignette-soft" data-ot-layer="lighting"></div>
+  </div>
+</body>
+</html>

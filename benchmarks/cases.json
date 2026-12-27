@@ -1,0 +1,228 @@
+{
+  "suite": "open-thumbnail-10case-eval-v1",
+  "baseline_commit": "56cec12",
+  "cases": [
+    {
+      "case_num": 1,
+      "id": "01_tech_tutorial",
+      "niche": "Tech Tutorial",
+      "notes": "Includes rough script excerpt; reuses examples/demo_assets/hero_studio_dark.jpg.",
+      "script_excerpt": "Today I show how turning off one overhead ceiling bulb and adding a $35 warm key + cool rim instantly turns muddy webcam footage into cinema depth.",
+      "spec": {
+        "id": "01_tech_tutorial",
+        "title": "How I Fixed My Flat Studio Lighting in 10 Minutes",
+        "topic": "studio lighting setup",
+        "template": "action-consequence",
+        "dominant_emotion": "curiosity",
+        "emotional_triggers": ["contrast", "risk"],
+        "focal_points": ["camera waveform rig", "headline hook"],
+        "badge_text": "STUDIO FIX",
+        "text": "STOP\nBAD LIGHT",
+        "subtext": "FIX THIS FIRST",
+        "text_zone": "top-left",
+        "background_image": "../examples/demo_assets/hero_studio_dark.jpg",
+        "accent_color": "#FF5A2A",
+        "accent_secondary": "#00D1FF"
+      }
+    },
+    {
+      "case_num": 2,
+      "id": "02_ai_chess",
+      "niche": "AI Experiment",
+      "notes": "Flagship eval prompt: 'I Made Claude and GPT Play Chess' with procedural board.",
+      "spec": {
+        "id": "02_ai_chess",
+        "title": "I Made Claude and GPT Play Chess",
+        "topic": "AI vs AI chess match",
+        "template": "action-consequence",
+        "dominant_emotion": "tension",
+        "emotional_triggers": ["contrast", "stakes"],
+        "focal_points": ["opposing AI kings", "tactical arc"],
+        "badge_text": "CLAUDE VS GPT",
+        "text": "ILLEGAL\nMOVE?!",
+        "subtext": "TURN 14 SHOCK",
+        "text_zone": "top-left",
+        "background_image": "fixtures/case02_ai_chess.png",
+        "accent_color": "#FF5630",
+        "accent_secondary": "#00D6FF"
+      }
+    },
+    {
+      "case_num": 3,
+      "id": "03_gaming",
+      "niche": "Gaming",
+      "notes": "High-energy boss fight moment using pause-play template.",
+      "spec": {
+        "id": "03_gaming",
+        "title": "Beating the Hardest Boss Without Taking a Single Hit",
+        "topic": "no-hit boss challenge",
+        "template": "pause-play",
+        "dominant_emotion": "tension",
+        "emotional_triggers": ["risk", "contrast"],
+        "focal_points": ["colossal boss", "tiny player blade"],
+        "badge_text": "NO HIT",
+        "text": "1 HP\nLEFT",
+        "subtext": "FRAME PERFECT",
+        "text_zone": "top-left",
+        "background_image": "fixtures/case03_gaming_boss.png",
+        "accent_color": "#FF2E63",
+        "accent_secondary": "#38E8FF"
+      }
+    },
+    {
+      "case_num": 4,
+      "id": "04_documentary",
+      "niche": "Documentary",
+      "notes": "Investigative archival dossier aesthetic tested against minimalist-shocker.",
+      "spec": {
+        "id": "04_documentary",
+        "title": "The Vanishing Island That Disappeared From Every Map",
+        "topic": "historical cartography mystery",
+        "template": "minimalist-shocker",
+        "dominant_emotion": "curiosity",
+        "emotional_triggers": ["pattern-interrupt", "loss"],
+        "focal_points": ["red-string dossier board", "red circle"],
+        "text": "IT NEVER EXISTED",
+        "subtext": "DECLASSIFIED 1978",
+        "text_zone": "top-center",
+        "background_image": "fixtures/case04_doc_archive.png",
+        "accent_color": "#DC2626",
+        "accent_secondary": "#D6B484"
+      }
+    },
+    {
+      "case_num": 5,
+      "id": "05_educational",
+      "niche": "Educational",
+      "notes": "Concept explainer using diagram-explainer light grid archetype.",
+      "spec": {
+        "id": "05_educational",
+        "title": "Why Satellites Never Actually Fall Back to Earth",
+        "topic": "orbital mechanics physics",
+        "template": "diagram-explainer",
+        "dominant_emotion": "curiosity",
+        "emotional_triggers": ["contrast", "familiarity"],
+        "focal_points": ["4-step orbital diagram", "headline"],
+        "text": "FALL FOREVER",
+        "subtext": "ORBIT 101",
+        "text_zone": "top-left",
+        "background_image": "fixtures/case05_edu_space.png",
+        "diagram_steps": ["Launch", "Curve", "Fall", "Miss Earth"],
+        "accent_color": "#2563EB",
+        "accent_secondary": "#06B6D4"
+      }
+    },
+    {
+      "case_num": 6,
+      "id": "06_product_review",
+      "niche": "Product Review",
+      "notes": "Reuses examples/demo_assets/before_cluttered.jpg and after_clean.jpg.",
+      "spec": {
+        "id": "06_product_review",
+        "title": "The $40 Desk Upgrade That Outperformed My $900 Rig",
+        "topic": "budget desk gear review",
+        "template": "before-after",
+        "dominant_emotion": "desire",
+        "emotional_triggers": ["contrast", "reward"],
+        "focal_points": ["cluttered stock desk", "lit studio desk"],
+        "before_image": "../examples/demo_assets/before_cluttered.jpg",
+        "after_image": "../examples/demo_assets/after_clean.jpg",
+        "before_label": "$900 RIG",
+        "after_label": "$40 FIX",
+        "text": "WORTH IT?",
+        "subtext": "30-DAY TEST",
+        "text_zone": "top-center",
+        "accent_color": "#F97316",
+        "accent_secondary": "#10B981"
+      }
+    },
+    {
+      "case_num": 7,
+      "id": "07_entertainment",
+      "niche": "Entertainment",
+      "notes": "Talking head cutout + comment callout card using reaction-direct.",
+      "spec": {
+        "id": "07_entertainment",
+        "title": "I Let My Subscribers Control My Entire Day for 24 Hours",
+        "topic": "subscriber challenge entertainment",
+        "template": "reaction-direct",
+        "dominant_emotion": "surprise",
+        "emotional_triggers": ["face", "risk"],
+        "focal_points": ["presenter reaction", "viewer comment card"],
+        "badge_text": "24H DARE",
+        "text": "WAIT...\nREALLY?!",
+        "subtext": "BIG MISTAKE",
+        "text_zone": "top-left",
+        "subject_image": "fixtures/case07_talking_head.png",
+        "callout_author": "@top_comment",
+        "callout_text": "Throw out your chair and work standing in rain.",
+        "callout_meta": "48K likes · Pinned dare",
+        "accent_color": "#FF3B30",
+        "accent_secondary": "#00D1FF"
+      }
+    },
+    {
+      "case_num": 8,
+      "id": "08_faceless",
+      "niche": "Faceless Channel",
+      "notes": "Zero human face; moody monolith vault graphic.",
+      "spec": {
+        "id": "08_faceless",
+        "title": "The Hidden Rule Behind Every $100B Sovereign Wealth Fund",
+        "topic": "global finance faceless explainer",
+        "template": "minimalist-shocker",
+        "dominant_emotion": "awe",
+        "emotional_triggers": ["contrast", "reward"],
+        "focal_points": ["golden vault door", "headline"],
+        "text": "NEVER SELL",
+        "subtext": "100-YEAR RULE",
+        "text_zone": "top-center",
+        "background_image": "fixtures/case08_faceless_vault.png",
+        "accent_color": "#F59E0B",
+        "accent_secondary": "#38BDF8"
+      }
+    },
+    {
+      "case_num": 9,
+      "id": "09_minimal_assets",
+      "niche": "Minimal Assets",
+      "notes": "Zero photo/image provided — tests fallback visual strength with pure CSS/type.",
+      "spec": {
+        "id": "09_minimal_assets",
+        "title": "Why 90% of Side Projects Die in Week Two",
+        "topic": "indie builder consistency",
+        "template": "action-consequence",
+        "dominant_emotion": "frustration",
+        "emotional_triggers": ["loss", "familiarity"],
+        "focal_points": ["headline typography"],
+        "text": "DAY 14\nTRAP",
+        "subtext": "NOBODY WARNS YOU",
+        "text_zone": "top-left",
+        "accent_color": "#EF4444",
+        "accent_secondary": "#3B82F6"
+      }
+    },
+    {
+      "case_num": 10,
+      "id": "10_long_title_poor_photo",
+      "niche": "Long Title + Poor Photo",
+      "notes": "98-char title, intentionally blurry/noisy 320x180 upscaled JPG, 3-line crowded hook text, and optional deps (rembg/ffmpeg/API keys) absent.",
+      "missing_optional_deps": ["rembg", "ffmpeg", "GEMINI_API_KEY", "OPENAI_API_KEY"],
+      "spec": {
+        "id": "10_long_title_poor_photo",
+        "title": "I Spent 30 Days Testing Every Free Productivity App So You Don't Have To Waste Another Hour Trying",
+        "topic": "free productivity apps review",
+        "template": "reaction-direct",
+        "dominant_emotion": "curiosity",
+        "emotional_triggers": ["loss", "contrast"],
+        "focal_points": ["dim desk photo", "stacked text"],
+        "text": "I TRIED ALL 14 APPS\nAND ONLY ONE\nACTUALLY WORKED",
+        "subtext": "FULL RANKING INSIDE",
+        "text_zone": "top-left",
+        "background_image": "fixtures/case10_poor_photo.jpg",
+        "accent_color": "#8B5CF6",
+        "accent_secondary": "#22D3EE"
+      }
+    }
+  ]
+}

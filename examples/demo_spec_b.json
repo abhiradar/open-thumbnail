@@ -1,0 +1,22 @@
+{
+  "id": "variant_b",
+  "title": "I Transformed My Desk Setup in 1 Weekend (No New Gear)",
+  "topic": "desk setup transformation",
+  "template": "before-after",
+  "dominant_emotion": "desire",
+  "emotional_triggers": ["contrast", "reward"],
+  "focal_points": ["before desk", "after cinematic desk"],
+  "before_image": "demo_assets/before_cluttered.jpg",
+  "after_image": "demo_assets/after_clean.jpg",
+  "before_label": "BEFORE",
+  "after_label": "AFTER",
+  "text": "SAME DESK.\n10X BETTER.",
+  "subtext": "$0 NEW CAMERA",
+  "text_zone": "top-center",
+  "accent_color": "#FF5A2A",
+  "accent_secondary": "#00D1FF",
+  "variation_type": "concept",
+  "angle": "transformation",
+  "promise": "Show an achievable weekend desk lighting & framing upgrade using gear you already own.",
+  "first_30s_payoff": "Flash the final transformed shot at 0:03 beside the raw before frame."
+}

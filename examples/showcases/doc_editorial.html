@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Documentary Editorial Showcase — The Vanishing Island</title>
+  <style>
+    /* Prestige archival magazine aesthetic: warm parchment paper, deep charcoal ink, vermilion survey marks */
+    :root {
+      --paper: #f1e8db;
+      --paper-dark: #e5d8c5;
+      --ink: #15171a;
+      --ink-soft: #434952;
+      --vermilion: #c62e23;
+      --sea: #21404a;
+      --sea-deep: #132830;
+    }
+    .ot-canvas {
+      background:
+        radial-gradient(ellipse 90% 80% at 18% 22%, rgba(255, 252, 246, 0.72) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 70% at 88% 82%, rgba(198, 46, 35, 0.08) 0%, transparent 60%),
+        linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);
+    }
+    /* Editorial margin rules & registration ticks */
+    .margin-frame {
+      position: absolute;
+      inset: 26px;
+      border: 1.5px solid rgba(21, 23, 26, 0.28);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .margin-rule-vert {
+      position: absolute;
+      top: 26px;
+      bottom: 26px;
+      left: 512px;
+      width: 1.5px;
+      background: rgba(21, 23, 26, 0.16);
+      z-index: 3;
+      pointer-events: none;
+    }
+    /* Left column — calm, commanding editorial masthead */
+    .editorial-col {
+      position: absolute;
+      left: 60px;
+      top: 66px;
+      width: 422px;
+      z-index: 6;
+    }
+    .case-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      border-bottom: 3px solid var(--vermilion);
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 23px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .case-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: var(--vermilion);
+    }
+    .masthead {
+      margin: 0;
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-weight: 400;
+      font-size: 132px;
+      line-height: 0.89;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .masthead .accent {
+      color: var(--vermilion);
+    }
+    .stamp-bar {
+      margin-top: 30px;
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--ink);
+      color: #f9f4ec;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 7px 7px 0 var(--vermilion);
+    }
+    .folio-meta {
+      position: absolute;
+      left: 60px;
+      bottom: 52px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      z-index: 6;
+    }
+    /* Right column — tilted antique bathymetric ocean chart with vermilion void circle */
+    .chart-card {
+      position: absolute;
+      right: 58px;
+      top: 66px;
+      width: 678px;
+      height: 588px;
+      transform: rotate(1.6deg);
+      background: #0f222a;
+      border: 10px solid #faf5ec;
+      box-shadow:
+        0 32px 64px rgba(21, 23, 26, 0.34),
+        0 8px 18px rgba(21, 23, 26, 0.22);
+      overflow: hidden;
+      z-index: 5;
+    }
+    .chart-card svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .tape {
+      position: absolute;
+      width: 118px;
+      height: 30px;
+      background: rgba(244, 234, 206, 0.78);
+      border: 1px solid rgba(21, 23, 26, 0.12);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      z-index: 7;
+      pointer-events: none;
+    }
+    .tape-top {
+      top: 52px;
+      right: 332px;
+      transform: rotate(-4deg);
+    }
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image:
+        repeating-radial-gradient(circle at 22% 38%, rgba(21, 23, 26, 0.9) 0, rgba(21, 23, 26, 0.9) 1px, transparent 1px, transparent 5px),
+        repeating-radial-gradient(circle at 76% 64%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 1px, transparent 1px, transparent 6px);
+      background-size: 13px 13px, 15px 15px;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .stamp-ring {
+      position: absolute;
+      right: 34px;
+      top: 32px;
+      width: 132px;
+      height: 132px;
+      border-radius: 9999px;
+      border: 4px solid rgba(198, 46, 35, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(12deg);
+      color: #f9f4ec;
+      background: rgba(198, 46, 35, 0.24);
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.05;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 9;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas ot-border-parity-light" data-ot-canvas>
+    <div class="margin-frame" data-ot-layer="midground"></div>
+    <div class="margin-rule-vert" data-ot-layer="midground"></div>
+
+    <!-- Tilted procedural nautical survey chart -->
+    <div class="chart-card" data-ot-layer="subject" data-ot-focal="survey-chart">
+      <svg viewBox="0 0 680 580" xmlns="http://www.w3.org/2000/svg" aria-label="Nautical bathymetric survey chart with missing island highlighted">
+        <defs>
+          <radialGradient id="oceanGlow" cx="50%" cy="48%" r="60%">
+            <stop offset="0%" stop-color="#28505d" />
+            <stop offset="55%" stop-color="#17323b" />
+            <stop offset="100%" stop-color="#0d1e25" />
+          </radialGradient>
+          <radialGradient id="redPulse" cx="50%" cy="48%" r="30%">
+            <stop offset="0%" stop-color="#c62e23" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#c62e23" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="680" height="580" fill="url(#oceanGlow)" />
+
+        <!-- Subtle cartographic lat/long grid -->
+        <g stroke="rgba(229,216,197,0.12)" stroke-width="1">
+          <line x1="0" y1="96" x2="680" y2="96" />
+          <line x1="0" y1="192" x2="680" y2="192" />
+          <line x1="0" y1="288" x2="680" y2="288" />
+          <line x1="0" y1="384" x2="680" y2="384" />
+          <line x1="0" y1="480" x2="680" y2="480" />
+          <line x1="113" y1="0" x2="113" y2="580" />
+          <line x1="226" y1="0" x2="226" y2="580" />
+          <line x1="340" y1="0" x2="340" y2="580" />
+          <line x1="453" y1="0" x2="453" y2="580" />
+          <line x1="566" y1="0" x2="566" y2="580" />
+        </g>
+
+        <!-- Rhumb navigation rays -->
+        <g stroke="rgba(229,216,197,0.09)" stroke-width="1" stroke-dasharray="4 6">
+          <line x1="100" y1="468" x2="640" y2="82" />
+          <line x1="100" y1="468" x2="660" y2="340" />
+          <line x1="100" y1="468" x2="360" y2="20" />
+        </g>
+
+        <!-- Bathymetric contour rings around the vanished shoal -->
+        <g fill="none" stroke="rgba(232,223,205,0.22)" stroke-width="1.6">
+          <path d="M 156 290 C 170 156, 304 94, 420 120 C 540 146, 594 252, 540 364 C 488 470, 326 512, 224 440 C 166 398, 148 342, 156 290 Z" />
+          <path d="M 196 292 C 208 188, 314 134, 408 156 C 504 178, 548 262, 502 350 C 458 432, 330 462, 248 406 C 202 374, 188 332, 196 292 Z" stroke-opacity="0.34" />
+          <path d="M 238 290 C 246 218, 326 176, 396 192 C 464 208, 498 268, 464 334 C 430 398, 334 416, 276 376 C 242 352, 232 322, 238 290 Z" stroke-opacity="0.48" />
+          <path d="M 282 288 C 288 242, 338 216, 384 226 C 426 236, 444 274, 422 316 C 400 356, 336 368, 302 342 C 282 326, 278 308, 282 288 Z" stroke-opacity="0.62" />
+        </g>
+
+        <!-- Ghost dashed shoreline where old maps drew an island — now empty water -->
+        <rect width="680" height="580" fill="url(#redPulse)" />
+        <path
+          d="M 312 276 C 322 246, 366 238, 390 256 C 414 274, 412 308, 386 322 C 358 338, 318 326, 308 302 C 304 292, 306 286, 312 276 Z"
+          fill="rgba(198,46,35,0.16)"
+          stroke="#ef5347"
+          stroke-width="3.5"
+          stroke-dasharray="9 6"
+        />
+
+        <!-- Bold surveyor red target ring -->
+        <circle cx="358" cy="288" r="106" fill="none" stroke="#ef4444" stroke-width="5" />
+        <circle cx="358" cy="288" r="118" fill="none" stroke="rgba(239,68,68,0.4)" stroke-width="2" stroke-dasharray="14 8" />
+        <line x1="358" y1="158" x2="358" y2="210" stroke="#ef4444" stroke-width="3" />
+        <line x1="358" y1="366" x2="358" y2="418" stroke="#ef4444" stroke-width="3" />
+        <line x1="228" y1="288" x2="280" y2="288" stroke="#ef4444" stroke-width="3" />
+        <line x1="436" y1="288" x2="488" y2="288" stroke="#ef4444" stroke-width="3" />
+        <!-- Question X void marker -->
+        <line x1="340" y1="270" x2="376" y2="306" stroke="#f9f4ec" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="376" y1="270" x2="340" y2="306" stroke="#f9f4ec" stroke-width="4.5" stroke-linecap="round" />
+
+        <!-- Minimalist antique compass rose -->
+        <g transform="translate(100,468)">
+          <circle r="54" fill="rgba(13,30,37,0.75)" stroke="rgba(241,232,219,0.52)" stroke-width="2" />
+          <circle r="44" fill="none" stroke="rgba(241,232,219,0.22)" stroke-width="1" />
+          <polygon points="0,-42 7,-6 0,0 -7,-6" fill="#ef4444" />
+          <polygon points="0,42 7,6 0,0 -7,6" fill="#f1e8db" fill-opacity="0.7" />
+          <polygon points="-42,0 -6,7 0,0 -6,-7" fill="#f1e8db" fill-opacity="0.7" />
+          <polygon points="42,0 6,7 0,0 6,-7" fill="#f1e8db" fill-opacity="0.7" />
+          <circle r="5" fill="#f1e8db" />
+        </g>
+
+        <!-- Subtle inner edge vignette BEFORE land fragment so coastline stays bright -->
+        <rect width="680" height="580" fill="none" stroke="rgba(8,16,20,0.4)" stroke-width="24" />
+
+        <!-- Minimalist land fragment along top-left corner for spatial scale -->
+        <path d="M 0 0 L 188 0 C 176 42, 140 54, 124 88 C 102 134, 48 136, 0 162 Z" fill="#e5d8c5" fill-opacity="0.96" stroke="#faf5ec" stroke-width="2.5" />
+        <path d="M 0 184 C 66 154, 118 156, 142 104 C 160 66, 194 56, 208 0" fill="none" stroke="rgba(241,232,219,0.28)" stroke-width="2" stroke-dasharray="5 5" />
+      </svg>
+      <div class="stamp-ring">VOID<br />1978</div>
+    </div>
+
+    <div class="tape tape-top" data-ot-layer="callouts"></div>
+    <div class="paper-grain" data-ot-layer="lighting"></div>
+
+    <div class="editorial-col" data-ot-layer="text">
+      <div class="case-kicker" data-ot-text="badge"><span class="case-dot"></span>CASE FILE 1978</div>
+      <h1 class="masthead" data-ot-text="primary">IT NEVER<br /><span class="accent">EXISTED</span></h1>
+      <div class="stamp-bar" data-ot-text="secondary">OFF EVERY MAP</div>
+    </div>
+
+    <div class="folio-meta" data-ot-layer="callouts">N 28°24′ · W 112°51′</div>
+  </div>
+</body>
+</html>

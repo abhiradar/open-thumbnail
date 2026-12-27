@@ -1,0 +1,23 @@
+{
+  "id": "variant_a",
+  "title": "How I Fixed My Flat Studio Lighting in 10 Minutes",
+  "topic": "YouTube studio lighting",
+  "template": "action-consequence",
+  "dominant_emotion": "curiosity",
+  "emotional_triggers": ["contrast", "risk"],
+  "focal_points": ["cinema camera and waveform", "headline hook"],
+  "badge_text": "STUDIO FIX",
+  "text": "STOP\nBAD LIGHT",
+  "subtext": "FIX THIS FIRST",
+  "text_zone": "top-left",
+  "background_image": "demo_assets/hero_studio_dark.jpg",
+  "callout_author": "@creator_notes",
+  "callout_text": "That rim light alone tripled my depth.",
+  "callout_meta": "2.4K likes · Top comment",
+  "accent_color": "#FF5A2A",
+  "accent_secondary": "#00D1FF",
+  "variation_type": "primary",
+  "angle": "mistake-warning",
+  "promise": "Fix dull, flat home-office footage in under 10 minutes with intentional key and rim lighting.",
+  "first_30s_payoff": "Side-by-side flip from flat overhead bulb to key + rim setup at 0:08."
+}

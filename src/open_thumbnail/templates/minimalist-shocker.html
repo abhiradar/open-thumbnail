@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Minimalist Shocker</title>
+  <style>
+    {{BASE_CSS}}
+    :root {
+      --ot-bg: {{BG_COLOR}};
+      --ot-accent: {{ACCENT_COLOR}};
+      --ot-accent-ink: {{ACCENT_PILL_INK}};
+      --ot-accent-pill: {{ACCENT_PILL_BG}};
+      --ot-accent-2: {{ACCENT_SECONDARY}};
+      --ot-accent-2-ink: {{ACCENT_SECONDARY_PILL_INK}};
+      --ot-accent-2-pill: {{ACCENT_SECONDARY_PILL_BG}};
+      --ot-font-display: {{FONT_DISPLAY_CSS}};
+      --ot-font-display-weight: {{FONT_DISPLAY_WEIGHT}};
+    }
+    /* Prestige documentary / A24 poster aesthetic: overhead museum spotlight, warm ivory ink, hairline rules */
+    .scene-bg {
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 62%, color-mix(in srgb, var(--ot-accent) 24%, transparent) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 36% at 50% 0%, rgba(248, 244, 236, 0.14) 0%, transparent 64%),
+        linear-gradient(180deg, #161412 0%, #0d0c0b 65%, #12100e 100%);
+    }
+    .spot-cone {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 180deg at 50% -18%, transparent 32%, rgba(248, 244, 236, 0.08) 46%, rgba(248, 244, 236, 0.14) 50%, rgba(248, 244, 236, 0.08) 54%, transparent 68%);
+      pointer-events: none;
+    }
+    .museum-frame {
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(248, 244, 236, 0.22);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .hook-wrap {
+      position: absolute;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      max-width: 1120px;
+      text-align: center;
+      z-index: 5;
+    }
+    .kicker {
+      margin-bottom: 12px;
+      background: transparent;
+      border-top: 2px solid var(--ot-accent);
+      border-bottom: 2px solid var(--ot-accent);
+      border-radius: 0;
+      padding: 8px 20px;
+      color: var(--ot-ink-warm);
+      font-size: 22px;
+      letter-spacing: 0.22em;
+    }
+    .hook {
+      font-size: {{HEADLINE_FONT_PX}}px;
+      letter-spacing: 0.025em;
+      line-height: 0.94;
+      color: var(--ot-ink-warm);
+      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.85);
+    }
+    .sub-pill {
+      margin-top: 14px;
+      padding: 10px 28px;
+      border-radius: 4px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .center-stage {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      height: 66%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .center-stage:empty {
+      display: none;
+    }
+    .center-stage img {
+      max-height: 100%;
+      max-width: 920px;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.85));
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas scene-bg ot-border-parity-dark" data-ot-canvas {{CANVAS_DATA_ATTRS}}>
+    {{BG_IMAGE_TAG}}
+    <div class="procedural-layer" data-ot-layer="midground">{{PROCEDURAL_ART_BLOCK}}</div>
+    <div class="spot-cone" data-ot-layer="lighting"></div>
+    <div class="ot-scrim-vignette" style="opacity: 0.72" data-ot-layer="lighting"></div>
+    <div class="ot-scrim-top" style="opacity: 0.52" data-ot-layer="lighting"></div>
+    <div class="ot-film-grain" style="opacity: 0.08" data-ot-layer="lighting"></div>
+    <div class="museum-frame" data-ot-layer="midground"></div>
+
+    <div class="hook-wrap" data-ot-layer="text">{{HOOK_INNER_HTML}}</div>
+
+    <div class="center-stage" data-ot-focal="hero" data-ot-layer="subject">{{CENTER_SUBJECT_TAG}}</div>
+  </div>
+</body>
+</html>

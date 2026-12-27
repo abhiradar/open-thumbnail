@@ -1,0 +1,20 @@
+{
+  "name": "open-thumbnail",
+  "interface": {
+    "displayName": "Open Thumbnail"
+  },
+  "plugins": [
+    {
+      "name": "open-thumbnail",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

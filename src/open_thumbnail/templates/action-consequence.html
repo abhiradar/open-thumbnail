@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Action vs Consequence</title>
+  <style>
+    {{BASE_CSS}}
+    :root {
+      --ot-bg: {{BG_COLOR}};
+      --ot-accent: {{ACCENT_COLOR}};
+      --ot-accent-ink: {{ACCENT_PILL_INK}};
+      --ot-accent-pill: {{ACCENT_PILL_BG}};
+      --ot-accent-2: {{ACCENT_SECONDARY}};
+      --ot-accent-2-ink: {{ACCENT_SECONDARY_PILL_INK}};
+      --ot-accent-2-pill: {{ACCENT_SECONDARY_PILL_BG}};
+      --ot-font-display: {{FONT_DISPLAY_CSS}};
+      --ot-font-display-weight: {{FONT_DISPLAY_WEIGHT}};
+    }
+    /* Editorial cinema studio aesthetic: crisp vertical bar, warm/cool directional split, dark glass sub-pill */
+    .scene-bg {
+      background:
+        radial-gradient(circle at 80% 42%, color-mix(in srgb, var(--ot-accent) 34%, transparent) 0%, transparent 48%),
+        radial-gradient(circle at 18% 84%, color-mix(in srgb, var(--ot-accent-2) 24%, transparent) 0%, transparent 48%),
+        linear-gradient(128deg, #0b111c 0%, #121c2e 54%, #1a1324 100%);
+    }
+    .studio-bar {
+      position: absolute;
+      left: 44px;
+      top: 54px;
+      width: 9px;
+      height: 290px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--ot-accent) 0%, var(--ot-accent-2) 100%);
+      box-shadow: 0 0 26px color-mix(in srgb, var(--ot-accent) 55%, transparent);
+      z-index: 4;
+    }
+    .seam {
+      position: absolute;
+      top: -60px;
+      left: 60%;
+      width: 2px;
+      height: 860px;
+      background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ot-accent-2) 65%, transparent), transparent);
+      transform: rotate(10deg);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .hook-wrap {
+      position: absolute;
+      left: 72px;
+      top: 52px;
+      max-width: 650px;
+      z-index: 5;
+    }
+    .kicker {
+      margin-bottom: 16px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      border: 1.5px solid color-mix(in srgb, var(--ot-accent) 85%, #ffffff);
+      border-radius: 6px;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      padding: 9px 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .hook {
+      font-size: {{HEADLINE_FONT_PX}}px;
+      line-height: 0.91;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .sub-pill {
+      margin-top: 20px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      background: rgba(11, 18, 32, 0.88);
+      border-left: 6px solid var(--ot-accent-2);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f1f5f9;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+    }
+    .callout-pos {
+      position: absolute;
+      left: 72px;
+      bottom: 40px;
+      width: 500px;
+      z-index: 6;
+    }
+    .ot-canvas[data-ot-zero-text="true"] .studio-bar {
+      display: none;
+    }
+    .ot-subject-cutout {
+      z-index: 3;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas scene-bg ot-border-parity-dark" data-ot-canvas {{CANVAS_DATA_ATTRS}}>
+    {{BG_IMAGE_TAG}}
+    <div class="procedural-layer" data-ot-layer="midground">{{PROCEDURAL_ART_BLOCK}}</div>
+    <div class="seam" data-ot-layer="midground"></div>
+    <div class="ot-scrim-left" data-ot-layer="lighting"></div>
+    <div class="ot-scrim-top" style="opacity: 0.45" data-ot-layer="lighting"></div>
+    <div class="ot-film-grain" data-ot-layer="lighting"></div>
+
+    {{SUBJECT_BLOCK}}
+
+    <div class="studio-bar" data-ot-layer="midground"></div>
+    <div class="hook-wrap" data-ot-layer="text">{{HOOK_INNER_HTML}}</div>
+
+    <div class="callout-pos" data-ot-layer="callouts">{{CALLOUT_BLOCK}}</div>
+  </div>
+</body>
+</html>

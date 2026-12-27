@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Variant C — Freeform Minimalist Studio</title>
+  <style>
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      filter: contrast(1.08) saturate(1.12);
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(102deg, rgba(5, 9, 18, 0.92) 0%, rgba(5, 9, 18, 0.68) 38%, rgba(5, 9, 18, 0.08) 68%, rgba(5, 9, 18, 0.12) 100%),
+        linear-gradient(180deg, rgba(5, 9, 18, 0.56) 0%, transparent 45%);
+    }
+    .accent-slash {
+      position: absolute;
+      left: 58px;
+      top: 54px;
+      width: 10px;
+      height: 274px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #fde047, #ff5a2a);
+      box-shadow: 0 0 32px rgba(255, 90, 42, 0.72);
+    }
+    .copy {
+      position: absolute;
+      left: 90px;
+      top: 48px;
+      max-width: 560px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.16);
+      border: 2px solid #fde047;
+      color: #fde047;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .title {
+      margin: 0;
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-weight: 400;
+      font-size: 138px;
+      line-height: 0.94;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.68);
+    }
+    .title .pop {
+      color: #fde047;
+    }
+    .tag {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: #0b1220;
+      border: 2px solid rgba(56, 189, 248, 0.75);
+      color: #e0f2fe;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas" data-ot-canvas>
+    <img class="bg-photo" data-ot-layer="background" src="demo_assets/after_clean.jpg" alt="Cinematic desk studio" data-ot-focal="studio-desk" />
+    <div class="scrim" data-ot-layer="lighting"></div>
+    <div class="accent-slash" data-ot-layer="callouts"></div>
+    <div class="copy" data-ot-layer="text">
+      <div class="eyebrow" data-ot-text="eyebrow">$0 UPGRADE</div>
+      <h1 class="title" data-ot-text="primary">1 LIGHT<br /><span class="pop">TRICK</span></h1>
+      <div class="tag" data-ot-text="secondary">NO SOFTBOX NEEDED</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Studio"
+  short_description: "Build editable thumbnails, export layers or run audits"
+  default_prompt: "/thumbnail studio Create an editable thumbnail for my video about building an AI coding agent."
+policy:
+  allow_implicit_invocation: false

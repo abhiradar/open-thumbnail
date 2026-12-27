@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Reaction Direct</title>
+  <style>
+    {{BASE_CSS}}
+    :root {
+      --ot-bg: {{BG_COLOR}};
+      --ot-accent: {{ACCENT_COLOR}};
+      --ot-accent-ink: {{ACCENT_PILL_INK}};
+      --ot-accent-pill: {{ACCENT_PILL_BG}};
+      --ot-accent-2: {{ACCENT_SECONDARY}};
+      --ot-accent-2-ink: {{ACCENT_SECONDARY_PILL_INK}};
+      --ot-accent-2-pill: {{ACCENT_SECONDARY_PILL_BG}};
+      --ot-font-display: {{FONT_DISPLAY_CSS}};
+      --ot-font-display-weight: {{FONT_DISPLAY_WEIGHT}};
+    }
+    /* High-energy creator pop-editorial: vibrant diagonal glow, punchy hard offset shadow, crisp light comment card */
+    .scene-bg {
+      background:
+        radial-gradient(circle at 76% 42%, color-mix(in srgb, var(--ot-accent-2) 42%, transparent) 0%, transparent 48%),
+        radial-gradient(circle at 16% 24%, color-mix(in srgb, var(--ot-accent) 34%, transparent) 0%, transparent 48%),
+        linear-gradient(125deg, #10132a 0%, #17213f 56%, #0c1729 100%);
+    }
+    .halftone {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.65) 0%, transparent 62%);
+      -webkit-mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.65) 0%, transparent 62%);
+      pointer-events: none;
+    }
+    .rim-ring {
+      position: absolute;
+      right: 84px;
+      top: 76px;
+      width: 500px;
+      height: 500px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--ot-accent-2) 52%, transparent), transparent 68%);
+      filter: blur(22px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .ot-subject-cutout {
+      z-index: 3;
+      filter:
+        drop-shadow(-8px -4px 16px color-mix(in srgb, var(--ot-accent-2) 50%, transparent))
+        drop-shadow(-14px 14px 30px rgba(0, 0, 0, 0.65));
+    }
+    .hook-wrap {
+      position: absolute;
+      left: 58px;
+      top: 48px;
+      max-width: 650px;
+      z-index: 5;
+    }
+    .kicker {
+      margin-bottom: 14px;
+      background: var(--ot-accent-2-pill);
+      color: var(--ot-accent-2-ink);
+      border-radius: 9999px;
+      padding: 9px 22px;
+      font-size: 24px;
+      box-shadow: 4px 4px 0 rgba(5, 9, 18, 0.85);
+    }
+    .hook {
+      font-size: {{HEADLINE_FONT_PX}}px;
+      line-height: 0.94;
+      color: #ffffff;
+      text-shadow:
+        6px 6px 0 color-mix(in srgb, var(--ot-accent) 42%, #090d1a),
+        0 14px 32px rgba(0, 0, 0, 0.58);
+    }
+    .sub-pill {
+      margin-top: 18px;
+      padding: 11px 24px;
+      border-radius: 9999px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      font-size: 32px;
+      box-shadow: 5px 5px 0 rgba(5, 9, 18, 0.88);
+    }
+    /* Crisp light-mode YouTube comment card style: instant authenticity & pops off dark canvas */
+    .callout-pos {
+      position: absolute;
+      left: 58px;
+      bottom: 42px;
+      width: 520px;
+      z-index: 6;
+    }
+    .callout-pos .ot-callout {
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      color: #0f172a;
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+    }
+    .callout-pos .ot-callout-author {
+      color: #334155;
+      font-size: 18px;
+    }
+    .callout-pos .ot-callout-body {
+      color: #0b1220;
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .callout-pos .ot-callout-meta {
+      color: #475569;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas scene-bg ot-border-parity-dark" data-ot-canvas {{CANVAS_DATA_ATTRS}}>
+    {{BG_IMAGE_TAG}}
+    <div class="procedural-layer" data-ot-layer="midground">{{PROCEDURAL_ART_BLOCK}}</div>
+    <div class="halftone" data-ot-layer="lighting"></div>
+    <div class="rim-ring" data-ot-layer="lighting"></div>
+    <div class="ot-scrim-left" style="opacity: 0.9" data-ot-layer="lighting"></div>
+
+    {{SUBJECT_BLOCK}}
+
+    <div class="hook-wrap" data-ot-layer="text">{{HOOK_INNER_HTML}}</div>
+
+    <div class="callout-pos" data-ot-layer="callouts">{{CALLOUT_BLOCK}}</div>
+  </div>
+</body>
+</html>

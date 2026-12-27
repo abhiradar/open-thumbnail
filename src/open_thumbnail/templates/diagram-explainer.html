@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Diagram Explainer</title>
+  <style>
+    {{BASE_CSS}}
+    :root {
+      --ot-bg: #f4f7fb;
+      --ot-accent: {{ACCENT_COLOR}};
+      --ot-accent-ink: {{ACCENT_PILL_INK}};
+      --ot-accent-pill: {{ACCENT_PILL_BG}};
+      --ot-accent-2: {{ACCENT_SECONDARY}};
+      --ot-accent-2-ink: {{ACCENT_SECONDARY_PILL_INK}};
+      --ot-accent-2-pill: {{ACCENT_SECONDARY_PILL_BG}};
+      --ot-font-display: {{FONT_DISPLAY_CSS}};
+      --ot-font-display-weight: {{FONT_DISPLAY_WEIGHT}};
+    }
+    /* Crisp daylight architectural blueprint / scientific journal: light background breathes generously above compact frosted step strip */
+    .scene-bg {
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--ot-accent-2) 18%, transparent), transparent 46%),
+        radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--ot-accent) 16%, transparent), transparent 50%),
+        linear-gradient(135deg, #f8fafc 0%, #e7eef7 100%);
+    }
+    .grid-light {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .top-scrim-light {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(248, 250, 252, 0.88) 0%,
+        rgba(248, 250, 252, 0.56) 24%,
+        rgba(248, 250, 252, 0) 48%
+      );
+      pointer-events: none;
+    }
+    .hook-wrap {
+      position: absolute;
+      left: 52px;
+      top: 38px;
+      max-width: 1120px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .kicker {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 6px;
+      font-size: 21px;
+      padding: 8px 16px;
+      letter-spacing: 0.1em;
+    }
+    .hook {
+      font-size: {{HEADLINE_FONT_PX}}px;
+      color: #0f172a;
+      text-shadow: 0 2px 12px rgba(248, 250, 252, 0.9);
+      line-height: 0.94;
+    }
+    .sub-pill {
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      font-size: 26px;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    }
+    /* Compact frosted lower strip covers ~32% of canvas so hero orbital/scientific art breathes cleanly */
+    .ot-canvas:not([data-ot-steps]) .diagram-board { display: none; }
+    .diagram-board {
+      position: absolute;
+      left: 52px;
+      bottom: 44px;
+      width: 910px;
+      max-width: calc(100% - 104px);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid rgba(15, 23, 42, 0.16);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
+      padding: 22px 24px;
+      z-index: 4;
+    }
+    .diagram-board.has-creator {
+      width: 780px;
+    }
+    .diagram-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .step-node {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 18px 10px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      border: 2.5px solid #cbd5e1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-wrap: break-word;
+    }
+    .step-node.active {
+      background: #0f172a;
+      border-color: var(--ot-accent);
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+    }
+    .step-num {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: var(--ot-accent-pill);
+      color: var(--ot-accent-ink);
+      font-weight: 900;
+      font-size: 20px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+    }
+    .step-label {
+      font-family: var(--ot-font-sans);
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1.12;
+      width: 100%;
+      overflow-wrap: break-word;
+    }
+    .diagram-row.steps-4 .step-node {
+      padding: 16px 8px;
+    }
+    .diagram-row.steps-4 .step-label {
+      font-size: 21px;
+    }
+    .diagram-row.steps-4 .step-arrow {
+      font-size: 28px;
+    }
+    .step-arrow {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      font-weight: 900;
+      font-size: 32px;
+      color: var(--ot-accent);
+    }
+    .creator-fg {
+      position: absolute;
+      right: 12px;
+      bottom: 0;
+      height: 92%;
+      max-width: 440px;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .creator-fg:empty {
+      display: none;
+    }
+    .creator-fg img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(-14px 10px 28px rgba(15, 23, 42, 0.28));
+    }
+  </style>
+</head>
+<body>
+  <div class="ot-canvas scene-bg ot-border-parity-light" data-ot-canvas {{CANVAS_DATA_ATTRS}}>
+    {{BG_IMAGE_TAG}}
+    <div class="procedural-layer" data-ot-layer="midground">{{PROCEDURAL_ART_BLOCK}}</div>
+    <div class="grid-light" data-ot-layer="lighting"></div>
+    <div class="top-scrim-light" data-ot-layer="lighting"></div>
+
+    <div class="hook-wrap" data-ot-layer="text">{{HOOK_INNER_HTML}}</div>
+
+    <div class="diagram-board{{DIAGRAM_CREATOR_CLASS}}" data-ot-focal="diagram" data-ot-layer="midground">
+      <div class="diagram-row {{DIAGRAM_STEP_COUNT_CLASS}}">{{DIAGRAM_STEPS_HTML}}</div>
+    </div>
+
+    <div class="creator-fg" data-ot-focal="creator" data-ot-layer="subject">{{CREATOR_IMAGE_TAG}}</div>
+  </div>
+</body>
+</html>
