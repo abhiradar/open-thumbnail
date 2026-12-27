@@ -121,15 +121,37 @@ Attach a photo for your likeness or a reference for a recurring character. If yo
 
 The same mountain title led to two more takes. Antigravity showed how small the shelter was. Studio in Codex turned the shelter itself into a question.
 
-| Antigravity · No text | Codex · Studio |
-| :---: | :---: |
-| ![A climber kneels beside a glowing orange tent under a snow-covered ridge](examples/gallery/ridge-camp.jpg) | ![A climber shelters by a campfire beneath the word HOME?](examples/gallery/mountain-home.png) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center">Antigravity · No text</th>
+      <th width="50%" align="center">Codex · Studio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="examples/gallery/ridge-camp.jpg"><img width="640" alt="A climber kneels beside a glowing orange tent under a snow-covered ridge" src="examples/gallery/ridge-camp.jpg"></a></td>
+      <td><a href="examples/gallery/mountain-home.png"><img width="640" alt="A climber shelters by a campfire beneath the word HOME?" src="examples/gallery/mountain-home.png"></a></td>
+    </tr>
+  </tbody>
+</table>
 
 You can also render these two designs locally with the Studio CLI. Follow the links to open the editable source.
 
-| [The Vanishing Island · HTML](examples/showcases/doc_editorial.html) | [Same Desk · Variant B](examples/build.json) |
-| :---: | :---: |
-| ![A marked map and the headline It Never Existed](examples/gallery/vanishing-island.png) | ![A home recording desk before and after a lighting makeover](examples/gallery/same-desk.png) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center"><a href="examples/showcases/doc_editorial.html">The Vanishing Island · HTML</a></th>
+      <th width="50%" align="center"><a href="examples/build.json">Same Desk · Variant B</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="examples/gallery/vanishing-island.png"><img width="640" alt="A marked map and the headline It Never Existed" src="examples/gallery/vanishing-island.png"></a></td>
+      <td><a href="examples/gallery/same-desk.png"><img width="640" alt="A home recording desk before and after a lighting makeover" src="examples/gallery/same-desk.png"></a></td>
+    </tr>
+  </tbody>
+</table>
 
 ## Studio
 
