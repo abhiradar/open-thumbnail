@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Describe your video to create one YouTube thumbnail with native image generation. Use Thumbnail for alternatives, feedback, prompts or remixes. Choose Studio for editable projects, layers and technical audits.",
   "author": {
-    "name": "Open Thumbnail contributors",
+    "name": "abhishek",
     "url": "https://github.com/abhiradar/open-thumbnail"
   },
   "homepage": "https://github.com/abhiradar/open-thumbnail",
@@ -15,7 +15,7 @@
     "displayName": "Open Thumbnail",
     "shortDescription": "Design YouTube thumbnails",
     "longDescription": "Describe your video to create one YouTube thumbnail with native image generation. Use Thumbnail for alternatives, feedback, prompts or remixes. Choose Studio for editable projects, layers and technical audits. Studio requires separate local tools for production exports.",
-    "developerName": "Open Thumbnail contributors",
+    "developerName": "abhishek",
     "category": "Creativity",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/abhiradar/open-thumbnail",

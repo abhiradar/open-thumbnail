@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "src/open_thumbnail/templates/fonts/OFL-*.txt"]
 requires-python = ">=3.10"
-authors = [{ name = "Open Thumbnail contributors" }]
+authors = [{ name = "abhishek" }]
 keywords = ["youtube", "thumbnail", "ai-agents", "claude-code", "codex", "antigravity", "playwright", "cli"]
 classifiers = [
     "Development Status :: 4 - Beta",

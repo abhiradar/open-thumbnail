@@ -2,7 +2,7 @@
   "name": "open-thumbnail",
   "description": "Describe your video to create one YouTube thumbnail with native image generation. Use Thumbnail for alternatives, feedback, prompts or remixes. Choose Studio for editable projects, layers and technical audits.",
   "owner": {
-    "name": "Open Thumbnail contributors"
+    "name": "abhishek"
   },
   "version": "0.1.0",
   "plugins": [

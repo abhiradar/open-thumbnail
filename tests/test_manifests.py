@@ -145,8 +145,8 @@ def test_portable_shipped_files_and_bundled_font_notices():
         assert "DISCLAIMER" in notice
 
 
-def test_public_author_labels_use_project_identity():
-    label = "Open Thumbnail contributors"
+def test_public_author_labels_match_publisher():
+    label = "abhishek"
     for path in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
         manifest = json.loads((ROOT / path).read_text(encoding="utf-8"))
         assert manifest["author"]["name"] == label
