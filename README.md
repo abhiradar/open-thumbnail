@@ -23,7 +23,7 @@ The title tells you how long. The image makes you wonder **whether that tent wil
 
 > **⚠️ Vibe Code Alert**
 >
-> This project was 99% vibe coded as a fun Saturday experiment. I wanted to see what different AI agents would do with the same video title. I’m sharing it as is, for anyone who wants to play with it or borrow an idea. I don’t plan to maintain it or provide support. If you want it to work differently, fork it and ask your favorite LLM to help you make it yours.
+> I built Open Thumbnail for fun one Saturday to see how different AI agents would turn the same video title into a thumbnail. It was 99% vibe coded. I’m sharing it as is, with no plans for ongoing maintenance or support. If you like it, feel free to fork it and adapt it to your workflow.
 
 ## Install
 
