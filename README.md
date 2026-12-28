@@ -21,7 +21,7 @@
 
 The title tells you how long. The image makes you wonder **whether that tent will stay on the ledge**. That’s the idea behind Open Thumbnail. Give it a title and it looks for a moment that adds something the words leave out.
 
-> **⚠️ Vibe Code Alert**
+> ** Vibe Code Alert**
 >
 > I built Open Thumbnail for fun one Saturday to see how different AI agents would turn the same video title into a thumbnail. It was 99% vibe coded. I’m sharing it as is, with no plans for ongoing maintenance or support. If you like it, feel free to fork it and adapt it to your workflow.
 
@@ -34,7 +34,7 @@ Install Open Thumbnail from https://github.com/abhiradar/open-thumbnail
 for the agent I’m using. Follow this repository’s manual install steps
 for my host. Enable both skills, Thumbnail and Studio. Skip the optional
 Python CLI. Verify that both skills are available without generating an
-image. If I need to approve anything or reload the app, tell me how.
+image.
 ```
 
 For everyday use, the plugin uses your agent’s image generator. Your plan and usage limits apply. If image generation is unavailable, you get a ready-to-use prompt. You only need Python to build the plugin ZIP or run Studio’s local tools.
